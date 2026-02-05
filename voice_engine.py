@@ -101,12 +101,7 @@ class VoiceSynthesizer:
         Returns generator of (text, phonemes, audio) tuples.
         """
         speaker_id = self.config_manager.get_speaker_id(speaker)
-        
-        for grapheme_data, phoneme_data, audio_data in self.synthesis_pipeline(
-            text_content, 
-            voice=speaker_id
-        ):
-            yield grapheme_data, phoneme_data, audio_data
+        return self.synthesis_pipeline(text_content, voice=speaker_id)
     
     def text_to_file(self, text_content, output_location, speaker='female_natural'):
         """
