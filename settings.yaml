@@ -1,0 +1,51 @@
+# Voice Synthesis Settings
+
+synthesis:
+  default_locale: 'en-US'
+  default_speaker: 'female_natural'
+  audio_sample_rate: 24000
+  output_folder: 'audio_output'
+
+locale_mappings:
+  en-US: 'a'
+  en-GB: 'b'
+  es-ES: 'e'
+  fr-FR: 'f'
+  hi-IN: 'h'
+  it-IT: 'i'
+  ja-JP: 'j'
+  pt-BR: 'p'
+  zh-CN: 'z'
+
+speaker_profiles:
+  american:
+    female_natural: 'af_heart'
+    female_professional: 'af_bella'
+    female_friendly: 'af_sarah'
+    male_deep: 'am_adam'
+    male_versatile: 'am_michael'
+  
+  british:
+    british_female_elegant: 'bf_emma'
+    british_female_clear: 'bf_isabella'
+    british_male_formal: 'bm_george'
+    british_male_warm: 'bm_lewis'
+
+additional_language_requirements:
+  japanese:
+    packages: ['misaki[ja]']
+    locale: 'ja-JP'
+  
+  chinese:
+    packages: ['misaki[zh]']
+    locale: 'zh-CN'
+  
+  multilingual:
+    system_packages: ['espeak-ng']
+    locales: ['es-ES', 'fr-FR', 'it-IT', 'pt-BR', 'hi-IN']
+
+usage_notes:
+  - Install base requirements with: pip install -r requirements.txt
+  - For Japanese support: pip install misaki[ja]
+  - For Chinese support: pip install misaki[zh]
+  - For other languages: sudo apt-get install espeak-ng (Linux) or brew install espeak (macOS)
